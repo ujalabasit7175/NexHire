@@ -1,0 +1,16 @@
+# Local development database only. Put the password in a root-level .env file (not committed):
+#   POSTGRES_PASSWORD=<something random>
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: hr_app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: hr_hiring_automation
+    ports: ["127.0.0.1:5432:5432"]   # reachable from this machine only
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database/002_audit_append_only.sql:/docker-entrypoint-initdb.d/02_audit.sql:ro
+volumes:
+  pgdata:
