@@ -84,12 +84,9 @@ Manage approved candidates, interviewer availability, and final interview schedu
 
 ![Interview Scheduling](screenshots/06-interview-scheduling.png)
 
-
 ### 7. Automated Interview Scheduling Result
 
 NexHire identifies a matching interview slot, saves the scheduled interview, generates a meeting link, and sends an invitation to the candidate.
-
-The system also reports individual email delivery failures without losing the scheduled interview details.
 
 ![Interview Scheduling Result](screenshots/07-scheduling-result.png)
 
